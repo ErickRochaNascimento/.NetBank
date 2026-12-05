@@ -1,39 +1,42 @@
-# 🏦 .NET Bank
+# .NET Bank
 
 > Sistema bancário digital completo com gerenciamento de contas, transações e usuários por perfis de acesso. Possui frontend integrado servido diretamente pela API.
 > Este repositório contém o projeto de Desenvolvimento de uma API REST e Frontend Web para um Sistema Bancário Digital, desenvolvido como parte dos meus estudos em C# e .NET Programa Ford <Enter>. O projeto abrange desde a modelagem do banco de dados e criação das migrations, até a implementação de uma API completa com autenticação JWT, operações bancárias (depósito, saque e transferência) e um frontend interativo servido diretamente pela aplicação. Inclui também um painel administrativo para gerenciamento de usuários e visualização do extrato geral do banco.
----
 
-## 📑 Índice
-
-- [Requisitos](#-requisitos)
-- [Configuração do Banco de Dados](#️-configuração-do-banco-de-dados)
-- [Como Rodar o Projeto](#-como-rodar-o-projeto)
-- [Recuperação do Banco (Migrations)](#️-recuperação-do-banco-migrations)
-- [Usuário Padrão](#-usuário-padrão-admin)
-- [Perfis de Usuário](#-perfis-de-usuário)
-- [Autenticação](#-autenticação)
-- [Regras de Negócio e Taxas](#-regras-de-negócio-e-taxas)
-- [Documentação da API (Swagger)](#-documentação-da-api-swagger)
-- [Estrutura do Projeto](#-estrutura-do-projeto)
-- [Problemas Comuns](#-problemas-comuns)
+> **Contexto:** Programa Ford <Enter> — estudos em C# e .NET
 
 ---
 
-## 📋 Requisitos
+## Índice
+
+- [Pré-requisitos](#pré-requisitos)
+- [Configuração do Banco de Dados](#configuração-do-banco-de-dados)
+- [Como Rodar o Projeto](#como-rodar-o-projeto)
+- [Recuperação do Banco (Migrations)](#recuperação-do-banco-migrations)
+- [Usuário Padrão](#usuário-padrão-admin)
+- [Perfis de Usuário](#perfis-de-usuário)
+- [Autenticação](#autenticação)
+- [Regras de Negócio e Taxas](#regras-de-negócio-e-taxas)
+- [Documentação da API (Swagger)](#documentação-da-api-swagger)
+- [Estrutura do Projeto](#estrutura-do-projeto)
+- [Problemas Comuns](#problemas-comuns)
+
+---
+
+## Pré-requisitos
 
 Antes de rodar o projeto, certifique-se de ter instalado:
 
 | Ferramenta | Versão recomendada | Obrigatório |
 |---|---|---|
-| [.NET SDK](https://dotnet.microsoft.com/download) | 9.0 ou superior | ✅ |
-| [SQL Server / LocalDB](https://learn.microsoft.com/pt-br/sql/database-engine/configure-windows/sql-server-express-localdb) | Qualquer versão recente | ✅ |
-| [Git](https://git-scm.com/) | Qualquer versão recente | ✅ |
-| [Visual Studio 2022+](https://visualstudio.microsoft.com/) ou [VS Code](https://code.visualstudio.com/) | Qualquer versão recente | ⬜ Opcional |
+| [.NET SDK](https://dotnet.microsoft.com/download) | 9.0 ou superior | Sim |
+| [SQL Server / LocalDB](https://learn.microsoft.com/pt-br/sql/database-engine/configure-windows/sql-server-express-localdb) | Qualquer versão recente | Sim |
+| [Git](https://git-scm.com/) | Qualquer versão recente | Sim |
+| [Visual Studio 2022+](https://visualstudio.microsoft.com/) ou [VS Code](https://code.visualstudio.com/) | Qualquer versão recente | Opcional |
 
 ---
 
-## ⚙️ Configuração do Banco de Dados
+## Configuração do Banco de Dados
 
 O projeto utiliza **SQL Server LocalDB** por padrão. A connection string já está pré-configurada no `appsettings.json`:
 
@@ -43,11 +46,11 @@ O projeto utiliza **SQL Server LocalDB** por padrão. A connection string já es
 }
 ```
 
-> ⚠️ Se você usa uma instância diferente do SQL Server, substitua `(localdb)\\mssqllocaldb` pelo endereço do seu servidor e ajuste as credenciais conforme necessário.
+> **Atenção:** se você usa uma instância diferente do SQL Server, substitua `(localdb)\\mssqllocaldb` pelo endereço do seu servidor e ajuste as credenciais conforme necessário.
 
 ---
 
-## 🚀 Como Rodar o Projeto
+## Como Rodar o Projeto
 
 Siga os passos abaixo na ordem:
 
@@ -69,7 +72,7 @@ dotnet restore
 dotnet ef database update
 ```
 
-> 💡 Esse comando cria todas as tabelas automaticamente na ordem correta. Não é necessário executar nenhum script SQL manualmente.
+> Esse comando cria todas as tabelas automaticamente na ordem correta. Não é necessário executar nenhum script SQL manualmente.
 
 Caso o comando `dotnet ef` não seja reconhecido, instale a ferramenta globalmente:
 
@@ -94,7 +97,7 @@ O **frontend é servido automaticamente** — acesse pelo navegador na mesma por
 
 ---
 
-## 🗄️ Recuperação do Banco (Migrations)
+## Recuperação do Banco (Migrations)
 
 As migrations estão versionadas no projeto e representam o histórico completo do banco:
 
@@ -106,32 +109,32 @@ As migrations estão versionadas no projeto e representam o histórico completo 
 | 4 | `Destinatario` | Adiciona o campo `NomeDestinatario` em `Transacoes` |
 | 5 | `AdicionarCpfDataNascimento` | Adiciona os campos `Cpf` e `DataNascimento` em `Usuarios` |
 
-## 👤 Usuário Padrão (Admin)
+## Usuário Padrão (Admin)
 
 Ao iniciar a aplicação pela **primeira vez**, um usuário administrador é criado automaticamente:
 
 | Campo | Valor |
 |---|---|
-| 📧 Email | `admin@bank.com` |
-| 🔑 Senha | `admin123` |
-| 👑 Perfil | `admin` |
+| Email | `admin@bank.com` |
+| Senha | `admin123` |
+| Perfil | `admin` |
 
-> ⚠️ **Recomendado:** altere a senha imediatamente após o primeiro acesso.
+> **Recomendado:** altere a senha imediatamente após o primeiro acesso.
 
 ---
 
-## 👥 Perfis de Usuário
+## Perfis de Usuário
 
 O sistema possui dois níveis de acesso:
 
 | Perfil | Descrição |
 |---|---|
-| 👑 `admin` | Acesso total: visualiza todos os usuários, contas e extrato geral do banco. Pode criar novos administradores. |
-| 🙋 `cliente` | Gerencia suas próprias contas bancárias, realiza depósitos, saques e transferências, e consulta seu extrato. |
+| `admin` | Acesso total: visualiza todos os usuários, contas e extrato geral do banco. Pode criar novos administradores. |
+| `cliente` | Gerencia suas próprias contas bancárias, realiza depósitos, saques e transferências, e consulta seu extrato. |
 
 ---
 
-## 🔑 Autenticação
+## Autenticação
 
 O sistema utiliza **JWT Bearer Token**. Após realizar o login, inclua o token retornado no header de todas as requisições protegidas:
 
@@ -139,11 +142,11 @@ O sistema utiliza **JWT Bearer Token**. Após realizar o login, inclua o token r
 Authorization: Bearer {seu_token}
 ```
 
-> ⏱️ O token expira em **8 horas**.
+> O token expira em **8 horas**.
 
 ---
 
-## 💸 Regras de Negócio e Taxas
+## Regras de Negócio e Taxas
 
 ### Tipos de Conta
 
@@ -165,7 +168,7 @@ Ao encerrar uma conta com saldo, o sistema realiza um **saque automático** desc
 
 ---
 
-## 📖 Documentação da API (Swagger)
+## Documentação da API (Swagger)
 
 Com a aplicação rodando em ambiente de desenvolvimento, acesse a documentação interativa:
 
@@ -177,7 +180,7 @@ https://localhost:7142/swagger
 
 ---
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 BancoDigital/
@@ -199,7 +202,7 @@ BancoDigital/
 
 ---
 
-## ❗ Problemas Comuns
+## Problemas Comuns
 
 **Erro de conexão com o banco de dados**
 
@@ -229,7 +232,9 @@ Lembre-se que a taxa é cobrada junto com o valor da operação. O saldo precisa
 
 ---
 
-## 🧑‍💻 Autor
+## Autor
 
-**Erick Rocha Nascimento**  
-🔗 [LinkedIn](https://www.linkedin.com/in/erickrochanascimento) | [GitHub](https://github.com/ErickRochaNascimento) | [Portfolio](https://ericknascimento.vercel.app/)
+**Erick Rocha Luciano Nascimento** — Análise e Desenvolvimento de Sistemas (IFBA)
+- GitHub: https://github.com/ErickRochaNascimento
+- LinkedIn: https://www.linkedin.com/in/erickrochanascimento
+- Portfolio: https://ericknascimento.vercel.app/
